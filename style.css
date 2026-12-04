@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+:root {
+  --fundo: #17120c;
+  --painel: #211b15;
+  --madeira: #30261f;
+  --texto: #f1e7d6;
+  --suave: #c4b7a8;
+  --dourado: #e0ad57;
+  --borda: #3c3228;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0 auto; width: min(100% - 48px, 1000px); background: var(--fundo); color: var(--texto); font: 16px/1.55 'Source Sans 3', Arial, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--dourado); outline-offset: 4px; }
+h1, h2, h3, .marca { font-family: 'Playfair Display', Georgia, serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(42px, 6vw, 62px); line-height: 1.04; font-weight: 400; margin: 18px 0; }
+h2 { font-size: 36px; line-height: 1.2; font-weight: 400; margin: 10px 0 24px; }
+h3 { font-size: 23px; line-height: 1.2; margin-bottom: 8px; }
+.cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--borda); }
+.marca { text-decoration: none; font-weight: 700; font-size: 25px; line-height: 1.2; }
+.marca span, .etiqueta { display: block; color: var(--dourado); font: 700 11px/1.5 'Source Sans 3', Arial, sans-serif; letter-spacing: 3px; }
+.marca span { font-size: 9px; margin-top: 5px; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { font-size: 14px; color: var(--suave); text-decoration: none; }
+nav a:hover { color: var(--dourado); }
+.destaque { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 78px 0 118px; }
+.descricao { color: var(--suave); }
+.aviso { background: var(--painel); border-left: 3px solid var(--dourado); border-radius: 8px; padding: 13px 16px; font-weight: 700; font-size: 14px; margin: 24px 0; }
+.botao { display: inline-block; background: var(--dourado); color: var(--fundo); padding: 12px 24px; border-radius: 7px; text-decoration: none; font-weight: 700; }
+.botao:hover { background: #f1c67e; }
+.cadeira { background: var(--painel); border-radius: 130px 130px 15px 15px; aspect-ratio: 1.25; display: grid; place-items: center; }
+.cadeira svg { width: 65%; max-width: 310px; }
+.secao { margin-bottom: 80px; }
+.produtos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.produto { border: 1px solid var(--borda); border-radius: 15px; background: var(--painel); overflow: hidden; display: flex; flex-direction: column; }
+.ilustracao { background: var(--madeira); display: grid; place-items: center; height: 178px; }
+.ilustracao svg { width: 100px; height: 100px; }
+.produto-texto { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.produto-texto p { font-size: 14px; color: var(--suave); margin-bottom: 16px; }
+.preco { color: var(--dourado); font-size: 23px; margin-top: auto; }
+.atendimento { background: var(--painel); border: 2px solid var(--dourado); border-radius: 15px; padding: 38px; margin-bottom: 78px; }
+.atendimento h2 { margin-bottom: 12px; }
+.atendimento strong { color: var(--texto); }
+.passos { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.passos li { display: flex; gap: 12px; align-items: flex-start; }
+.passos span { background: var(--dourado); color: var(--fundo); border-radius: 50%; width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; }
+.passos p { color: var(--suave); font-size: 13px; }
+.horarios { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+.horarios dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--borda); padding: 14px 0; }
+dt { color: var(--suave); }
+dd { font-weight: 700; text-align: right; }
+.contato { border-top: 1px solid var(--borda); padding: 44px 0; }
+.contato p:not(.etiqueta) { margin: 6px 0; }
+.contato a { color: var(--dourado); overflow-wrap: anywhere; }
+.nota { font-size: 14px; color: var(--suave); }
+footer { border-top: 1px solid var(--borda); padding: 30px 0; font-size: 12px; color: var(--suave); }
+@media (max-width: 700px) {
+  body { width: calc(100% - 32px); }
+  .cabecalho { align-items: flex-start; flex-direction: column; gap: 16px; }
+  nav { gap: 12px 18px; }
+  .destaque { grid-template-columns: 1fr; gap: 24px; padding: 42px 0 54px; }
+  .cadeira { display: none; }
+  h2 { font-size: 29px; margin-bottom: 18px; }
+  .secao, .atendimento { margin-bottom: 48px; }
+  .produtos { grid-template-columns: 1fr; gap: 12px; }
+  .produto { flex-direction: row; }
+  .ilustracao { width: 90px; height: auto; flex-shrink: 0; }
+  .ilustracao svg { width: 62px; height: 62px; }
+  .produto-texto { padding: 15px; }
+  .produto-texto p { margin-bottom: 6px; }
+  .atendimento { padding: 22px; }
+  .passos, .horarios { grid-template-columns: 1fr; gap: 16px; }
+  .contato { padding: 30px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
