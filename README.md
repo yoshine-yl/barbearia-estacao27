@@ -12,5 +12,4 @@ Exibir serviços, preços, horários e contato. Destacar atendimento por ordem d
 Layout inspirado no projeto anterior cafeteria-apv, com quatro ilustrações SVG incorporadas no HTML. As fontes Playfair Display e Source Sans 3 são carregadas via HTTPS do Google Fonts, com Georgia e Arial como alternativas locais. Não há JavaScript, imagens externas ou configuração CNAME ativa.
 
 ## Integrantes
-Elys Anjos
-Gabriel Fank
+Elys Anjos e Gabriel Fank
